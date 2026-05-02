@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Artship — Exquisite Logistics for Fine Art and Luxury Goods</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#4a8a85;
+  --teal-dark:#356560;
+  --teal-light:#6aaba6;
+  --teal-bg:#e8f0ef;
+  --teal-nav:rgba(58,110,105,0.97);
+  --gray-bg:#e8eae9;
+  --gray-light:#f2f3f2;
+  --white:#ffffff;
+  --text:#2c2c2c;
+  --text-light:#5a5a5a;
+  --text-muted:#888;
+  --border:#d0d8d7;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Raleway',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;height:64px;
+  background:transparent;
+  transition:background .4s
+}
+nav.scrolled{background:var(--teal-nav)}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;letter-spacing:.14em;text-transform:lowercase;
+  color:var(--white);text-decoration:none;opacity:.9
+}
+.nav-logo.hidden{opacity:0;pointer-events:none}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.nav-phone{
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(255,255,255,.6);border-radius:50%;cursor:pointer;
+  transition:border-color .2s;text-decoration:none
+}
+.nav-phone svg{width:16px;height:16px;fill:white}
+.nav-phone:hover{border-color:white}
+.hamburger{
+  display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:4px
+}
+.hamburger span{display:block;width:24px;height:1.5px;background:white;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+
+/* Mobile menu */
+.mobile-menu{
+  position:fixed;top:0;right:-100%;width:88%;max-width:360px;height:100vh;
+  background:var(--teal-dark);z-index:950;
+  display:flex;flex-direction:column;
+  transition:right .42s cubic-bezier(.23,1,.32,1);
+  box-shadow:-8px 0 40px rgba(0,0,0,.25)
+}
+.mobile-menu.open{right:0}
+.menu-top{
+  background:var(--teal);padding:1.2rem 1.8rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,.15)
+}
+.menu-brand{font-family:'Cormorant Garamond',serif;font-size:1.2rem;letter-spacing:.12em;color:white;text-transform:lowercase}
+.menu-x{
+  background:none;border:1.5px solid rgba(255,255,255,.4);color:white;
+  width:34px;height:34px;cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:all .2s
+}
+.menu-x:hover{background:rgba(255,255,255,.15);border-color:white}
+.menu-order{
+  margin:1.5rem 1.8rem 0;padding:1.1rem;background:white;color:var(--teal-dark);
+  border:none;cursor:pointer;font-family:'Raleway',sans-serif;
+  font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+  transition:background .2s;display:flex;align-items:center;justify-content:center;gap:.6rem
+}
+.menu-order:hover{background:var(--teal-bg)}
+.menu-order-pulse{
+  width:8px;height:8px;border-radius:50%;background:var(--teal);
+  animation:mpulse 1.5s infinite
+}
+@keyframes mpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.menu-links{
+  display:flex;flex-direction:column;padding:1rem 0;margin:1.2rem 0 0;
+  border-top:1px solid rgba(255,255,255,.08);overflow-y:auto;flex:1
+}
+.menu-links a{
+  font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.85);text-decoration:none;
+  padding:1rem 1.8rem;border-bottom:1px solid rgba(255,255,255,.07);
+  font-weight:300;transition:all .2s;display:flex;align-items:center;justify-content:space-between
+}
+.menu-links a:hover{color:white;background:rgba(255,255,255,.06);padding-left:2.2rem}
+.menu-links a::after{content:'→';opacity:.4;font-size:.85rem}
+.menu-bottom{padding:1.5rem 1.8rem;border-top:1px solid rgba(255,255,255,.1)}
+.menu-contact{font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.8}
+.menu-contact a{color:rgba(255,255,255,.7);text-decoration:none}
+.menu-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:940;
+  opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(2px)
+}
+.menu-overlay.open{opacity:1;pointer-events:all}
+
+/* ══ HERO ══ */
+.hero{
+  position:relative;height:100svh;min-height:600px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  align-items:center;padding-bottom:5rem;overflow:hidden
+}
+.hero-img{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.15) 0%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.55) 100%),
+    url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80') center/cover no-repeat;
+}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 2rem}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,7vw,3.8rem);
+  font-weight:300;color:white;line-height:1.2;
+  letter-spacing:.02em;margin-bottom:2.5rem;
+  text-shadow:0 2px 20px rgba(0,0,0,.3);
+  animation:fadeUp .9s .2s ease both
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero-chevron{
+  color:white;cursor:pointer;animation:bounce 2s infinite;
+  text-decoration:none;display:block
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.hero-chevron svg{width:32px;height:32px;fill:none;stroke:white;stroke-width:2}
+
+/* ══ SECTIONS ══ */
+.section{padding:5rem 1.8rem;text-align:center}
+.section.gray{background:var(--gray-bg)}
+.section.light{background:var(--gray-light)}
+.section.teal{background:var(--teal);color:white}
+.section.white{background:var(--white)}
+
+.sec-icon{
+  width:56px;height:56px;margin:0 auto 1.4rem;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal)
+}
+.sec-icon svg{width:44px;height:44px}
+.section.teal .sec-icon{color:rgba(255,255,255,.8)}
+
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,5vw,2.4rem);
+  font-weight:400;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1.2rem;line-height:1.3
+}
+.section.teal h2{color:white}
+h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:400;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:.9rem
+}
+.section.teal h3{color:rgba(255,255,255,.9)}
+p.lead{
+  font-size:.92rem;color:var(--text-light);line-height:1.85;
+  max-width:540px;margin:0 auto;font-weight:300
+}
+.section.teal p.lead{color:rgba(255,255,255,.82)}
+
+/* Stats */
+.stats-row{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:3rem}
+.stat-box{
+  padding:2rem 2.5rem;border-right:1px solid var(--border);
+  text-align:center;min-width:140px
+}
+.stat-box:last-child{border-right:none}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;color:var(--teal);font-weight:300;line-height:1
+}
+.stat-l{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-top:.4rem}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:1fr;gap:0}
+.pillar{padding:4rem 1.8rem;text-align:center;border-bottom:1px solid var(--border)}
+.pillar:last-child{border-bottom:none}
+
+/* Services grid */
+.services-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:2.5rem;max-width:700px;margin-left:auto;margin-right:auto}
+.srv{
+  background:white;border:1px solid var(--border);
+  padding:0;text-align:left;overflow:hidden;
+  transition:box-shadow .3s;cursor:pointer
+}
+.srv:hover{box-shadow:0 8px 32px rgba(74,138,133,.15)}
+.srv-icon-box{
+  background:var(--teal);padding:1.6rem;
+  display:flex;align-items:center;justify-content:center;
+  width:80px;height:80px;flex-shrink:0
+}
+.srv-icon-box svg{width:36px;height:36px;fill:none;stroke:white;stroke-width:1.5}
+.srv-body{padding:1.4rem 1.6rem}
+.srv-body h3{font-size:1rem;letter-spacing:.1em;color:var(--teal);margin-bottom:.5rem;text-transform:uppercase}
+.srv-body p{font-size:.82rem;color:var(--text-light);line-height:1.75;font-weight:300}
+.srv-inner{display:flex;align-items:flex-start}
+
+/* Testimonials */
+.testi-slider{position:relative;overflow:hidden;margin-top:2rem}
+.testi-track{display:flex;transition:transform .5s ease}
+.testi-slide{min-width:100%;padding:0 1rem}
+.testi-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:300;font-style:italic;
+  color:var(--teal);margin-bottom:1.2rem
+}
+.testi-body{font-size:.9rem;color:var(--text-light);line-height:1.85;font-weight:300;margin-bottom:1rem}
+.testi-name{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)}
+.testi-dots{display:flex;justify-content:center;gap:.5rem;margin-top:1.5rem}
+.tdot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:background .2s}
+.tdot.active{background:var(--teal)}
+.testi-nav{display:flex;justify-content:center;gap:1rem;margin-top:1rem}
+.testi-btn{
+  width:36px;height:36px;border:1px solid var(--border);background:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--teal);transition:all .2s
+}
+.testi-btn:hover{background:var(--teal);color:white;border-color:var(--teal)}
+.testi-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2rem}
+.gal-item{
+  aspect-ratio:1;overflow:hidden;position:relative;cursor:pointer;
+  background:var(--gray-bg)
+}
+.gal-item:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.gal-inner{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--teal-dark),var(--teal));
+  transition:transform .5s ease
+}
+.gal-item:hover .gal-inner{transform:scale(1.04)}
+.gal-lbl{
+  position:absolute;bottom:.8rem;left:.8rem;
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.7);background:rgba(0,0,0,.3);
+  padding:.2rem .5rem;backdrop-filter:blur(4px)
+}
+.gal-svg{width:50%;height:50%;opacity:.25;fill:none;stroke:white;stroke-width:.8}
+
+/* FAQ */
+.faq{margin-top:2rem;text-align:left}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.3rem 0;cursor:pointer;font-size:.88rem;
+  color:var(--text);letter-spacing:.04em;font-weight:500;gap:1rem;
+  transition:color .2s
+}
+.faq-q:hover{color:var(--teal)}
+.faq-icon{
+  width:22px;height:22px;border:1px solid var(--teal);border-radius:50%;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  color:var(--teal);font-size:.85rem;transition:all .3s
+}
+.faq-item.open .faq-icon{background:var(--teal);color:white;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1.4rem}
+.faq-a p{font-size:.84rem;color:var(--text-light);line-height:1.85;font-weight:300}
+
+/* Trust band */
+.trust-band{
+  background:var(--teal);padding:4rem 1.8rem;text-align:center
+}
+.trust-band h2{color:white;font-size:1.8rem;margin-bottom:.6rem}
+.trust-band p{color:rgba(255,255,255,.8);font-size:.88rem;margin-bottom:2rem;line-height:1.7}
+.trust-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-style:italic;color:rgba(255,255,255,.7);
+  margin-bottom:2rem;letter-spacing:.06em
+}
+
+/* Contact */
+.contact-section{background:var(--gray-bg);padding:4rem 1.8rem;text-align:center}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;margin-top:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.contact-form{display:flex;flex-direction:column;gap:.8rem;text-align:left}
+.fg{display:flex;flex-direction:column;gap:.3rem}
+.fg label{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+.fg input,.fg select,.fg textarea{
+  padding:.75rem 1rem;border:1px solid var(--border);
+  background:white;font-family:'Raleway',sans-serif;font-size:.88rem;
+  color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal)}
+.fg textarea{resize:vertical;min-height:90px}
+.fg select option{background:white}
+.contact-info{display:flex;flex-direction:column;gap:1.4rem;text-align:left}
+.ci-item{display:flex;flex-direction:column;gap:.2rem}
+.ci-label{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.ci-val{font-size:.9rem;color:var(--text-light)}
+.ci-val a{color:var(--text-light);text-decoration:none;transition:color .2s}
+.ci-val a:hover{color:var(--teal)}
+
+/* Buttons */
+.btn-teal{
+  display:inline-block;padding:.9rem 2.4rem;background:var(--teal);color:white;
+  border:none;cursor:pointer;font-family:'Raleway',sans-serif;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  transition:background .25s;text-decoration:none
+}
+.btn-teal:hover{background:var(--teal-dark)}
+.btn-outline{
+  display:inline-block;padding:.9rem 2.4rem;background:transparent;color:var(--teal);
+  border:1.5px solid var(--teal);cursor:pointer;font-family:'Raleway',sans-serif;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+  transition:all .25s;text-decoration:none
+}
+.btn-outline:hover{background:var(--teal);color:white}
+.btn-white{
+  display:inline-block;padding:.9rem 2.4rem;background:white;color:var(--teal-dark);
+  border:none;cursor:pointer;font-family:'Raleway',sans-serif;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  transition:background .25s;text-decoration:none
+}
+.btn-white:hover{background:var(--teal-bg)}
+
+/* Footer */
+footer{background:#1e1e1e;color:rgba(255,255,255,.6);padding:3rem 1.8rem 2rem;text-align:center}
+footer .logo-ft{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.14em;color:white;margin-bottom:.5rem;text-transform:lowercase}
+footer p{font-size:.76rem;line-height:1.8;margin-bottom:.4rem}
+footer a{color:var(--teal-light);text-decoration:none}
+.ft-links{display:flex;justify-content:center;gap:2rem;margin-top:1.2rem;flex-wrap:wrap}
+.ft-links a{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--teal-light)}
+
+/* ════════════════════════
+   QUOTE MODAL
+════════════════════════ */
+  background:white;padding:2.5rem 1.8rem;
+  border-bottom:1px solid var(--border)
+}
+.partners-label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.2rem}
+.partners-row{display:flex;justify-content:center;align-items:center;gap:1.8rem;flex-wrap:wrap}
+.partner{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--border);font-weight:600;transition:color .2s}
+.partner:hover{color:var(--teal-light)}
+
+/* Floating Order Button */
+.float-order{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:800;
+  background:var(--teal);color:white;border:none;cursor:pointer;
+  font-family:'Raleway',sans-serif;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:700;
+  padding:.85rem 1.6rem;
+  box-shadow:0 6px 30px rgba(53,101,96,.45);
+  display:flex;align-items:center;gap:.6rem;
+  transition:all .25s;
+  animation:slideUp .6s .8s ease both
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.float-order:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 10px 40px rgba(53,101,96,.5)}
+.float-dot{
+  width:8px;height:8px;border-radius:50%;background:white;opacity:.8;
+  animation:mpulse 1.5s infinite
+}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.vis{opacity:1;transform:none}
+.modal{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.6);overflow-y:auto
+}
+.modal.open{display:flex;align-items:flex-start;justify-content:center;padding:1rem}
+.modal-box{
+  background:white;width:100%;max-width:680px;margin:auto;
+  position:relative;min-height:400px
+}
+.modal-header{
+  background:var(--teal);padding:1.5rem 1.8rem;
+  display:flex;align-items:center;justify-content:space-between
+}
+.modal-header h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;letter-spacing:.1em;color:white;font-weight:400
+}
+.modal-close{
+  background:none;border:none;color:rgba(255,255,255,.8);
+  cursor:pointer;font-size:1.3rem;line-height:1;padding:.2rem
+}
+.modal-close:hover{color:white}
+.modal-body{padding:2rem 1.8rem}
+
+/* Mode cards */
+.mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.mcard{
+  border:1.5px solid var(--border);padding:1.8rem 1.4rem;cursor:pointer;
+  text-align:center;transition:border-color .25s,background .25s
+}
+.mcard:hover{border-color:var(--teal);background:var(--teal-bg)}
+.mcard-icon{font-size:2rem;margin-bottom:.8rem;display:block}
+.mcard h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem;font-weight:600}
+.mcard p{font-size:.76rem;color:var(--text-muted);line-height:1.55}
+
+/* Progress bar */
+.progress{display:flex;background:var(--gray-bg);margin-bottom:0}
+.ps{
+  flex:1;padding:.7rem .3rem;text-align:center;
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-muted);border-bottom:3px solid transparent;
+  transition:all .3s;font-weight:500
+}
+.ps.active{color:var(--teal);border-bottom-color:var(--teal);background:white}
+.ps.done{color:var(--teal-light);border-bottom-color:var(--teal-light)}
+
+/* Form pages */
+.fp{display:none;padding:1.8rem}
+.fp.active{display:block}
+.fp-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--teal);font-weight:400;margin-bottom:.3rem;letter-spacing:.06em}
+.fp-sub{font-size:.78rem;color:var(--text-muted);margin-bottom:1.8rem;line-height:1.65}
+
+.fsec{margin-bottom:2rem}
+.fsec-title{
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:.9rem;font-weight:600;
+  display:flex;align-items:center;gap:.6rem
+}
+.fsec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fr.full{grid-template-columns:1fr}
+.fr.thirds{grid-template-columns:1fr 1fr 1fr}
+.mfg{display:flex;flex-direction:column;gap:.3rem}
+.mfg label{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.mfg input,.mfg select,.mfg textarea{
+  padding:.7rem .9rem;border:1px solid var(--border);
+  background:white;font-family:'Raleway',sans-serif;font-size:.85rem;
+  color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none
+}
+.mfg input:focus,.mfg select:focus,.mfg textarea:focus{border-color:var(--teal)}
+.mfg textarea{resize:vertical;min-height:70px}
+.mfg input::placeholder{color:var(--text-muted)}
+.mfg select option{background:white}
+
+.loc-block{background:var(--gray-light);border:1px solid var(--border);padding:1.4rem;margin-bottom:.8rem}
+.loc-title{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;font-weight:600}
+.add-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:none;border:none;color:var(--teal);cursor:pointer;
+  font-family:'Raleway',sans-serif;font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:600;transition:opacity .2s;margin-top:.3rem
+}
+.add-btn:hover{opacity:.7}
+.add-btn::before{content:'+';font-size:1rem}
+
+.cc{
+  display:flex;align-items:flex-start;gap:.9rem;
+  background:var(--gray-light);border:1.5px solid var(--border);
+  padding:.9rem 1rem;cursor:pointer;transition:border-color .2s,background .2s;
+  margin-bottom:.6rem
+}
+.cc:hover{border-color:var(--teal-light)}
+.cc.sel{border-color:var(--teal);background:var(--teal-bg)}
+.cc-radio{
+  width:16px;height:16px;border:1.5px solid var(--text-muted);border-radius:50%;
+  flex-shrink:0;margin-top:.15rem;transition:all .2s;
+  display:flex;align-items:center;justify-content:center
+}
+.cc.sel .cc-radio{border-color:var(--teal);background:var(--teal)}
+.cc.sel .cc-radio::after{content:'';width:5px;height:5px;border-radius:50%;background:white}
+.cc-body strong{display:block;font-size:.82rem;color:var(--text);margin-bottom:.2rem;font-weight:600}
+.cc-body p{font-size:.74rem;color:var(--text-muted);line-height:1.55}
+.best-val{display:inline-block;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;background:var(--teal);color:white;padding:.1rem .4rem;margin-left:.4rem;font-weight:600;vertical-align:middle}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.chip{
+  display:flex;align-items:center;gap:.35rem;padding:.35rem .8rem;
+  border:1px solid var(--border);font-size:.7rem;color:var(--text-muted);
+  cursor:pointer;background:white;transition:all .2s
+}
+.chip:hover,.chip.sel{border-color:var(--teal);color:var(--teal);background:var(--teal-bg)}
+
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.4rem}
+.slc{
+  border:1.5px solid var(--border);padding:1.4rem 1.2rem;cursor:pointer;
+  transition:all .25s
+}
+.slc:hover{border-color:var(--teal-light)}
+.slc.sel{border-color:var(--teal);background:var(--teal-bg)}
+.slc-badge{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.5rem}
+.slc-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--teal);margin-bottom:.3rem;font-weight:400}
+.slc-desc{font-size:.74rem;color:var(--text-muted);line-height:1.5}
+
+.ins-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.4rem}
+.ins-opt{
+  border:1.5px solid var(--border);padding:1.2rem;cursor:pointer;
+  transition:all .2s
+}
+.ins-opt.sel{border-color:var(--teal);background:var(--teal-bg)}
+.ins-opt strong{display:block;font-size:.8rem;color:var(--text);margin-bottom:.25rem;font-weight:600}
+.ins-opt p{font-size:.72rem;color:var(--text-muted);line-height:1.5}
+
+/* PDF summary */
+.pdf-box{background:var(--gray-light);border:1px solid var(--border);padding:1.6rem;margin-bottom:1.5rem}
+.pdf-box-title{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:1.2rem;font-weight:600}
+.pdf-line{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.pdf-line:last-of-type{border-bottom:none}
+.pdf-line span:first-child{color:var(--text-muted)}
+.pdf-line span:last-child{color:var(--text);font-weight:500}
+.pdf-total{display:flex;justify-content:space-between;padding:1rem 0 0;border-top:1px solid var(--border);margin-top:.4rem}
+.pdf-total span{color:var(--text-muted);font-size:.82rem}
+.pdf-total strong{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--teal);font-weight:300}
+
+.fnav{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid var(--border);margin-top:1.5rem}
+.fnav-back{background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:'Raleway',sans-serif;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.fnav-back:hover{color:var(--teal)}
+
+/* ── AI CHAT ── */
+#aiView{display:none}
+.auth-box{background:var(--gray-light);border:1px solid var(--border);padding:2rem;max-width:380px;margin:0 auto;text-align:center}
+.auth-box h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--teal);margin-bottom:.4rem;font-weight:400}
+.auth-box p{font-size:.78rem;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.6}
+.auth-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.at{flex:1;padding:.6rem;background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:'Raleway',sans-serif;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid transparent;transition:all .2s;font-weight:500}
+.at.active{color:var(--teal);border-bottom-color:var(--teal)}
+.auth-form{display:flex;flex-direction:column;gap:.7rem;text-align:left}
+.auth-form input{padding:.72rem .9rem;border:1px solid var(--border);background:white;font-family:'Raleway',sans-serif;font-size:.85rem;color:var(--text);outline:none;transition:border-color .2s;width:100%}
+.auth-form input:focus{border-color:var(--teal)}
+.auth-form input::placeholder{color:var(--text-muted)}
+.switch-link{background:none;border:none;color:var(--teal);cursor:pointer;font-family:'Raleway',sans-serif;font-size:.76rem;text-decoration:underline}
+
+/* Chat UI */
+.chat-header{background:var(--teal);padding:1.2rem 1.8rem}
+.chat-header h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:white;font-weight:400;letter-spacing:.06em}
+.chat-header p{font-size:.72rem;color:rgba(255,255,255,.7);margin-top:.2rem}
+.chat-win{
+  height:360px;overflow-y:auto;padding:1.2rem;
+  display:flex;flex-direction:column;gap:.8rem;background:var(--gray-light)
+}
+.chat-win::-webkit-scrollbar{width:3px}
+.chat-win::-webkit-scrollbar-thumb{background:var(--border)}
+.msg{display:flex;gap:.7rem;max-width:90%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.mbubble{padding:.8rem 1.1rem;font-size:.83rem;line-height:1.65}
+.msg.ai .mbubble{background:white;border:1px solid var(--border);color:var(--text)}
+.msg.user .mbubble{background:var(--teal);color:white}
+.mav{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;margin-top:.2rem
+}
+.msg.ai .mav{background:var(--teal);color:white;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem}
+.msg.user .mav{background:var(--border);color:var(--text-muted)}
+.typing{display:flex;gap:.3rem;padding:.65rem 1rem;background:white;border:1px solid var(--border);width:fit-content}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--text-muted);animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.chat-input-row{display:flex;border-top:1px solid var(--border)}
+.chat-in{
+  flex:1;padding:.8rem 1rem;border:none;background:white;
+  font-family:'Raleway',sans-serif;font-size:.85rem;color:var(--text);outline:none
+}
+.chat-in::placeholder{color:var(--text-muted)}
+.chat-send{
+  padding:.8rem 1.4rem;background:var(--teal);border:none;color:white;
+  cursor:pointer;font-family:'Raleway',sans-serif;font-size:.68rem;
+  letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:background .2s
+}
+.chat-send:hover{background:var(--teal-dark)}
+
+/* AI status indicator */
+.ai-status{
+  display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;
+  background:var(--teal-bg);border-top:1px solid var(--border);
+  font-size:.68rem;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;font-weight:500
+}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+@media(max-width:600px){
+  .mode-cards,.fr,.fr.thirds,.sl-grid,.ins-row{grid-template-columns:1fr}
+  .stats-row{flex-direction:column;align-items:center}
+  .stat-box{border-right:none;border-bottom:1px solid var(--border);width:100%;max-width:200px}
+  .stat-box:last-child{border-bottom:none}
+  .gallery{grid-template-columns:1fr}
+  .gal-item:first-child{aspect-ratio:4/3}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="menu-top">
+    <span class="menu-brand">artship.</span>
+    <button class="menu-x" onclick="closeMenu()">✕</button>
+  </div>
+
+  <button class="menu-order" onclick="closeMenu();openModal()">
+    <div class="menu-order-pulse"></div>
+    Order Now — Get Instant Quote
+  </button>
+
+  <div class="menu-links">
+    <a href="#" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#faq" onclick="closeMenu()">FAQs</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+
+  <div class="menu-bottom">
+    <div class="menu-contact">
+      <a href="tel:+61417119040">+61 417 119 040</a><br>
+      <a href="mailto:info@artship.com">info@artship.com</a><br>
+      Melbourne · London · New York
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo hidden" id="navLogo">artship</a>
+  <div class="nav-right">
+    <a href="tel:+61417119040" class="nav-phone">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <h1>Exquisite Logistics for Fine Art<br>and Luxury Goods</h1>
+    <a href="#about" class="hero-chevron">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section white reveal" id="about">
+  <div class="sec-icon">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+      <circle cx="24" cy="24" r="18"/>
+      <path d="M24 14v10l6 6"/>
+    </svg>
+  </div>
+  <h2>About Artship</h2>
+  <p class="lead">Artship specialises in the global transportation, storage, sale, purchase, restoration and installation of art, furniture and luxury goods. With decades of experience collaborating with accredited partners — ICEFAT, BAR, FIDI, IAM and ARTIM — we guarantee the secure handling of your prized possessions for a seamless relocation.</p>
+
+  <div class="stats-row reveal">
+    <div class="stat-box">
+      <div class="stat-n" id="cnt1">0</div>
+      <div class="stat-l">Projects Completed</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n" id="cnt2">0</div>
+      <div class="stat-l">Years of Experience</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n" id="cnt3">0</div>
+      <div class="stat-l">Global Clients</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners reveal">
+  <div class="partners-label">Accredited Partners &amp; Associates</div>
+  <div class="partners-row">
+    <span class="partner">ICEFAT</span>
+    <span class="partner">ARTIM</span>
+    <span class="partner">FIDI</span>
+    <span class="partner">IAM</span>
+    <span class="partner">BAR</span>
+    <span class="partner">Sotheby's</span>
+    <span class="partner">Christie's</span>
+    <span class="partner">Bonhams</span>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<section class="section gray" id="pillars">
+  <h2 class="reveal">Commitment to Excellence</h2>
+
+  <div class="pillars reveal">
+    <div class="pillar">
+      <div class="sec-icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M24 6l4 10h10l-8 6 3 10-9-6-9 6 3-10-8-6h10z"/>
+        </svg>
+      </div>
+      <h3>Quality</h3>
+      <p class="lead">At Artship, we are dedicated to delivering unparalleled excellence in logistics and storage services for fine art and luxury goods. Our expertise and attention to detail ensure that your valuables are handled with the utmost care.</p>
+    </div>
+    <div class="pillar">
+      <div class="sec-icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="24" cy="24" r="18"/>
+          <path d="M6 24h36M24 6c-5 6-8 12-8 18s3 12 8 18M24 6c5 6 8 12 8 18s-3 12-8 18"/>
+        </svg>
+      </div>
+      <h3>Global Logistics</h3>
+      <p class="lead">Through our extensive global network of agents including ICEFAT, ARTIM, FIDI, IAM and BAR members, we simplify the complexities of international relocations with personalised solutions.</p>
+    </div>
+    <div class="pillar">
+      <div class="sec-icon">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M24 4l5 10 11 1.6-8 7.8 1.9 11L24 29l-9.9 5.4L16 23.4 8 15.6 19 14z"/>
+          <circle cx="24" cy="36" r="6"/>
+        </svg>
+      </div>
+      <h3>Peace of Mind</h3>
+      <p class="lead">We prioritize the safety and security of your belongings. Our climate-controlled storage facilities and comprehensive packing solutions ensure that your valuables are protected throughout the moving process.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section light" id="services">
+  <h2 class="reveal">Our Specialized Services</h2>
+  <div class="services-grid reveal">
+    <div class="srv">
+      <div class="srv-inner">
+        <div class="srv-icon-box">
+          <svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="1"/><path d="M16 10V7M32 10V7M8 20h32"/></svg>
+        </div>
+        <div class="srv-body">
+          <h3>Comprehensive Logistics for Art &amp; Antiques</h3>
+          <p>From expert packing and crating to climate-controlled storage. Complete installation support, international customs clearance, and conservation assistance.</p>
+        </div>
+      </div>
+    </div>
+    <div class="srv">
+      <div class="srv-inner">
+        <div class="srv-icon-box">
+          <svg viewBox="0 0 48 48"><path d="M10 38V16l14-8 14 8v22M20 38V26h8v12"/><path d="M10 22h28"/></svg>
+        </div>
+        <div class="srv-body">
+          <h3>Expert Handling for Your Valuables</h3>
+          <p>Customised packing and crating using conservation-grade materials and techniques, from soft packing to full museum specification cases.</p>
+        </div>
+      </div>
+    </div>
+    <div class="srv">
+      <div class="srv-inner">
+        <div class="srv-icon-box">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-5 6-8 12-8 18s3 12 8 18M24 6c5 6 8 12 8 18s-3 12-8 18"/></svg>
+        </div>
+        <div class="srv-body">
+          <h3>Connecting You to the World</h3>
+          <p>Global network of ICEFAT, ARTIM, FIDI, IAM and BAR members ensuring every project benefits from extensive expertise across 80+ countries.</p>
+        </div>
+      </div>
+    </div>
+    <div class="srv">
+      <div class="srv-inner">
+        <div class="srv-icon-box">
+          <svg viewBox="0 0 48 48"><path d="M8 36V18l16-10 16 10v18H8zM20 36V24h8v12"/></svg>
+        </div>
+        <div class="srv-body">
+          <h3>Your Home, Our Priority</h3>
+          <p>Personal household moves, estate transitions and downsizing relocations. White-glove door-to-door service with inventory management and asset valuations.</p>
+        </div>
+      </div>
+    </div>
+    <div class="srv">
+      <div class="srv-inner">
+        <div class="srv-icon-box">
+          <svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="2"/><path d="M6 18h36M18 18v24M6 30h12"/></svg>
+        </div>
+        <div class="srv-body">
+          <h3>Interior Design Projects</h3>
+          <p>Partnering with leading interior design firms for high-profile projects. Meticulous logistics from initial planning through final installation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="srv">
+      <div class="srv-inner">
+        <div class="srv-icon-box">
+          <svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="1"/><path d="M16 14V10a8 8 0 0116 0v4"/><circle cx="24" cy="27" r="3"/></svg>
+        </div>
+        <div class="srv-body">
+          <h3>Secure &amp; Controlled Storage</h3>
+          <p>Climate and non-climate controlled facilities for art, antiques, wine collections and luxury goods. 24/7 security monitoring and state-of-the-art systems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAND -->
+<div class="trust-band reveal">
+  <h2>Trust Artship</h2>
+  <div class="trust-tagline">Move Once. Move Right.</div>
+  <p>With over 5,000 projects completed and a global network spanning 80+ countries, we bring decades of expertise to every shipment — from a single valuable piece to an entire museum collection.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <button class="btn-white" onclick="openModal()">Request a Quote</button>
+    <a href="#contact" class="btn-outline" style="color:white;border-color:rgba(255,255,255,.5)">Contact Us</a>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section white reveal">
+  <h2>Testimonials</h2>
+  <div class="testi-slider">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-slide">
+        <div class="testi-title">A Seamless Experience!</div>
+        <p class="testi-body">Artship managed our international relocation impeccably. Their team meticulously attended to every detail, giving us peace of mind during a challenging time.</p>
+        <div class="testi-name">S. Hillier — New York, USA</div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-title">Exceptional Service and Care</div>
+        <p class="testi-body">We entrusted Artship with the valuation, sale, relocation and storage of our art collection, and they truly exceeded our expectations. Their meticulous packing, regular updates and transparent communication made the process smooth and gave us complete reassurance.</p>
+        <div class="testi-name">Gadens — Melbourne, Australia</div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-title">Highly Recommend Their Services</div>
+        <p class="testi-body">Artship managed our household move with utmost professionalism. Their knowledgeable staff and efficient communication made the entire process smooth and stress-free from start to finish.</p>
+        <div class="testi-name">The Morgans — New South Wales, Australia</div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-nav">
+    <button class="testi-btn" onclick="prevTesti()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="testi-btn" onclick="nextTesti()"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+  <div class="testi-dots" id="testiDots">
+    <div class="tdot active" onclick="goTesti(0)"></div>
+    <div class="tdot" onclick="goTesti(1)"></div>
+    <div class="tdot" onclick="goTesti(2)"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gray reveal" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <div class="gal-item">
+      <div class="gal-inner" style="background:linear-gradient(135deg,#356560,#4a8a85)">
+        <svg class="gal-svg" viewBox="0 0 120 80"><rect x="10" y="10" width="100" height="60" rx="1"/><rect x="20" y="20" width="80" height="40" rx="1"/><line x1="10" y1="40" x2="110" y2="40"/></svg>
+      </div>
+      <span class="gal-lbl">Storage Facilities</span>
+    </div>
+    <div class="gal-item">
+      <div class="gal-inner" style="background:linear-gradient(135deg,#2d5a56,#4a8a85)">
+        <svg class="gal-svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="30"/><circle cx="40" cy="40" r="18"/><circle cx="40" cy="40" r="6" fill="white" fill-opacity=".3"/></svg>
+      </div>
+      <span class="gal-lbl">Fine Art Transport</span>
+    </div>
+    <div class="gal-item">
+      <div class="gal-inner" style="background:linear-gradient(225deg,#356560,#5a9e98)">
+        <svg class="gal-svg" viewBox="0 0 80 80"><polygon points="40,8 72,72 8,72"/><polygon points="40,20 62,64 18,64"/></svg>
+      </div>
+      <span class="gal-lbl">Museum Crating</span>
+    </div>
+    <div class="gal-item">
+      <div class="gal-inner" style="background:linear-gradient(135deg,#3d7570,#4a8a85)">
+        <svg class="gal-svg" viewBox="0 0 80 80"><rect x="15" y="15" width="50" height="50" rx="2"/><rect x="25" y="25" width="30" height="30" rx="1"/><line x1="15" y1="40" x2="65" y2="40"/><line x1="40" y1="15" x2="40" y2="65"/></svg>
+      </div>
+      <span class="gal-lbl">Global Network</span>
+    </div>
+    <div class="gal-item">
+      <div class="gal-inner" style="background:linear-gradient(135deg,#2a4e4b,#4a8a85)">
+        <svg class="gal-svg" viewBox="0 0 80 80"><ellipse cx="40" cy="40" rx="32" ry="20"/><ellipse cx="40" cy="40" rx="20" ry="12"/><line x1="8" y1="40" x2="72" y2="40"/></svg>
+      </div>
+      <span class="gal-lbl">Sculptures</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section white reveal" id="faq">
+  <h2>FAQs</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What kind of services does Artship offer?<div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Artship is a premier logistics company dedicated to the meticulous handling of fine art and luxury goods. Our comprehensive services include secure storage, precise packing, safe transportation and expert installation. We also assist estates and downsizers with inventory management, asset valuations and sale services. Our clientele encompasses individual households, large businesses, corporations and government entities.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How can I trust my valuables with Artship?<div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Artship has established a reputation for exceptional trustworthiness within the luxury logistics sector. Our founder brings over 25 years of industry experience. Our team consists of highly trained professionals committed to excellence, and our secure facilities are designed with your valuables in mind. We are proud members of ICEFAT, ARTIM, FIDI, IAM and BAR.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is Artship equipped for international moves?<div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Absolutely. Artship boasts an extensive global reach and is fully equipped to manage complex international relocations. Our team expertly handles all customs clearance formalities, ensuring every aspect of your move is taken care of. We operate across 80+ countries through our ICEFAT and FIDI member network.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What types of items can I store with Artship?<div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>We offer specialised storage solutions — both climate-controlled and standard — designed for fine art, antiques, wine collections and luxury goods. Our facilities feature advanced security systems, CCTV, motion detection and 24/7 monitoring.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do you provide packing and crating services?<div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Yes. We offer everything from soft packing options for delicate items through to full museum specification cases. All solutions are tailored to each individual item and all timber cases comply with ISPM15 international wood packaging requirements.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How can I get a quote from Artship?<div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>You can request a quote directly via our online system — choose between a step-by-step manual form or our AI assistant which guides you through the process conversationally and generates a full PDF quote. Alternatively, contact us directly and our team will respond within 24 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section reveal" id="contact">
+  <h2>Get in Touch</h2>
+  <p class="lead" style="margin-bottom:2rem">Or <button onclick="openModal()" style="background:none;border:none;color:var(--teal);cursor:pointer;font-family:Raleway,sans-serif;font-size:.92rem;text-decoration:underline;font-weight:500">request an instant quote →</button></p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="ci-item">
+        <span class="ci-label">Global Headquarters</span>
+        <span class="ci-val">Level 75, 70 Southbank Boulevard<br>Southbank, Melbourne VIC 3006</span>
+      </div>
+      <div class="ci-item">
+        <span class="ci-label">Phone</span>
+        <span class="ci-val"><a href="tel:+61417119040">+61 417 119 040</a></span>
+      </div>
+      <div class="ci-item">
+        <span class="ci-label">Email</span>
+        <span class="ci-val"><a href="mailto:info@artship.com">info@artship.com</a></span>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="fr">
+        <div class="fg"><label>First name</label><input type="text" placeholder="Jane"/></div>
+        <div class="fg"><label>Last name</label><input type="text" placeholder="Smith"/></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="jane@example.com"/></div>
+      <div class="fg"><label>Service required</label>
+        <select><option value="">Select…</option><option>Fine Art Transport</option><option>Packing &amp; Crating</option><option>International Logistics</option><option>Household Move</option><option>Storage</option><option>Other</option></select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Tell us about your project…"></textarea></div>
+      <button class="btn-teal" onclick="this.textContent='Message sent ✓';this.style.background='var(--teal-dark)'">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-ft">artship.</div>
+  <p>Seamless Luxury Relocation, Artfully Managed.</p>
+  <p style="margin-top:.4rem"><a href="tel:+61417119040">+61 417 119 040</a> &nbsp;·&nbsp; <a href="mailto:info@artship.com">info@artship.com</a></p>
+  <p style="margin-top:.4rem">Level 75, 70 Southbank Boulevard, Melbourne VIC 3006, Australia</p>
+  <div class="ft-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p style="margin-top:1.5rem;font-size:.66rem;color:rgba(255,255,255,.25)">© 2026 Artship Pty Ltd. All rights reserved. Move Once. Move Right.</p>
+</footer>
+
+<!-- ══════════════ QUOTE MODAL ══════════════ -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modalTitle">Request a Quote</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <!-- MODE SELECT -->
+    <div id="modeView" class="modal-body">
+      <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1.2rem;line-height:1.65">Choose how you'd like to receive your quote. Both methods generate a full PDF reviewed by our Operations team.</p>
+      <div class="mode-cards">
+        <div class="mcard" onclick="showManual()">
+          <span class="mcard-icon">📋</span>
+          <h4>Manual Form</h4>
+          <p>Fill in shipment details step-by-step. Full control over every option and service level.</p>
+        </div>
+        <div class="mcard" onclick="showAI()">
+          <span class="mcard-icon">✦</span>
+          <h4>AI Assistant</h4>
+          <p>Sign in and let our AI guide you through the process. Receive your full quote as a PDF.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANUAL FORM -->
+    <div id="manualView" style="display:none">
+      <div class="progress" id="prog">
+        <div class="ps active" data-s="1">1 · Route</div>
+        <div class="ps" data-s="2">2 · Shipment</div>
+        <div class="ps" data-s="3">3 · Options</div>
+        <div class="ps" data-s="4">4 · Review</div>
+      </div>
+
+      <!-- P1 -->
+      <div class="fp active" id="fp1">
+        <div class="fp-title">Shipping Route</div>
+        <div class="fp-sub">Enter the address or, if more convenient, solely the city where you want your item(s) collected and delivered.</div>
+        <div class="fsec">
+          <div class="fsec-title">Collection point</div>
+          <div id="colPts">
+            <div class="loc-block">
+              <div class="loc-title">Location 1</div>
+              <div class="fr"><div class="mfg"><label>Street address</label><input type="text" placeholder="e.g. 14 Rue du Faubourg Saint-Honoré"/></div><div class="mfg"><label>City</label><input type="text" placeholder="e.g. Paris"/></div></div>
+              <div class="fr"><div class="mfg"><label>Postcode</label><input type="text" placeholder="e.g. 75008"/></div><div class="mfg"><label>Country</label><input type="text" placeholder="e.g. France"/></div></div>
+            </div>
+          </div>
+          <button class="add-btn" onclick="addCol()">Add another collection point</button>
+        </div>
+        <div class="fsec">
+          <div class="fsec-title">Delivery point</div>
+          <div class="loc-block">
+            <div class="fr"><div class="mfg"><label>Street address</label><input type="text" placeholder="e.g. 980 Madison Avenue"/></div><div class="mfg"><label>City</label><input type="text" placeholder="e.g. New York"/></div></div>
+            <div class="fr"><div class="mfg"><label>Postcode</label><input type="text" placeholder="e.g. 10075"/></div><div class="mfg"><label>Country</label><input type="text" placeholder="e.g. United States"/></div></div>
+          </div>
+        </div>
+        <div class="fnav"><button class="fnav-back" onclick="showModeView()">← Back</button><button class="btn-teal" onclick="goP(2)">Continue →</button></div>
+      </div>
+
+      <!-- P2 -->
+      <div class="fp" id="fp2">
+        <div class="fp-title">Shipment</div>
+        <div class="fp-sub">Please provide detailed information about the items to be shipped. An explicit description will assist in ensuring a seamless process.</div>
+        <div id="itemWrap"></div>
+        <button class="add-btn" onclick="addItem()">Add another item at this location</button>
+        <div class="fnav"><button class="fnav-back" onclick="goP(1)">← Back</button><button class="btn-teal" onclick="goP(3)">Continue →</button></div>
+      </div>
+
+      <!-- P3 -->
+      <div class="fp" id="fp3">
+        <div class="fp-title">Your request is ready to be submitted</div>
+        <div class="fp-sub">The best options have been pre-selected. Modify as needed before sending for review.</div>
+        <div class="fsec"><div class="fsec-title">Customs requirements</div><div class="mfg"><label>Special requirements?</label><textarea placeholder="e.g. Temporary importation, ATA carnet…"></textarea></div></div>
+        <div class="fsec">
+          <div class="fsec-title">Service level</div>
+          <div class="sl-grid">
+            <div class="slc" onclick="pickSL(this)"><div class="slc-badge">Artship Essential</div><div class="slc-name">Essential</div><div class="slc-desc">Ideal for cost-effective shipping to transport pieces safely and securely.</div></div>
+            <div class="slc sel" onclick="pickSL(this)"><div class="slc-badge">Artship Fine Art</div><div class="slc-name">Fine Art</div><div class="slc-desc">Tailored transport of fragile or high-value pieces with additional planning and handling.</div></div>
+          </div>
+        </div>
+        <div class="fsec">
+          <div class="fsec-title">Shipping method</div>
+          <div class="cc" onclick="selCC(this,'sm')"><div class="cc-radio"></div><div class="cc-body"><strong>Air Courier</strong><p>FedEx or DHL Economy services — safe and timely delivery.</p></div></div>
+          <div class="cc sel" onclick="selCC(this,'sm')"><div class="cc-radio"></div><div class="cc-body"><strong>Air Cargo</strong><p>Cargo aircraft dedicated to freight. Wood crating included if not already crated.</p></div></div>
+          <div class="cc" onclick="selCC(this,'sm')"><div class="cc-radio"></div><div class="cc-body"><strong>Courier Priority</strong><p>FedEx or DHL Priority services for faster, safe delivery.</p></div></div>
+        </div>
+        <div class="fsec">
+          <div class="fsec-title">Delivery</div>
+          <div class="cc" onclick="selCC(this,'del')"><div class="cc-radio"></div><div class="cc-body"><strong>Curbside delivery <span class="best-val">Best value</span></strong><p>Carefully unloaded and delivered to your curb.</p></div></div>
+          <div class="cc sel" onclick="selCC(this,'del')"><div class="cc-radio"></div><div class="cc-body"><strong>White-glove delivery</strong><p>Expert handlers transport and unpack in the room of your choice.</p></div></div>
+        </div>
+        <div class="fsec">
+          <div class="fsec-title">Delivery deadline (optional)</div>
+          <div class="fr"><div class="mfg"><label>Date</label><input type="date"/></div><div class="mfg"><label>Notes</label><input type="text" placeholder="e.g. Exhibition opening"/></div></div>
+        </div>
+        <div class="fsec">
+          <div class="fsec-title">Insurance</div>
+          <div class="ins-row">
+            <div class="ins-opt sel" onclick="selIns(this)"><strong>Insure my shipment</strong><p>Ad valorem coverage up to declared value including shipping costs in case of total loss.</p></div>
+            <div class="ins-opt" onclick="selIns(this)"><strong>Opt-out of insurance</strong><p>Item value will not be covered in case of damage, theft or loss.</p></div>
+          </div>
+        </div>
+        <div class="fsec"><div class="fsec-title">Additional information</div><div class="mfg"><label>Notes for our team</label><textarea rows="3" placeholder="Any information that helps our Operations team review your quote…"></textarea></div></div>
+        <div class="fnav"><button class="fnav-back" onclick="goP(2)">← Back</button><button class="btn-teal" onclick="goP(4)">Review Quote →</button></div>
+      </div>
+
+      <!-- P4 -->
+      <div class="fp" id="fp4">
+        <div class="fp-title">Your quote is ready</div>
+        <div class="fp-sub">This quote needs to be reviewed by our Operations team before final confirmation.</div>
+        <div class="pdf-box">
+          <div class="pdf-box-title">Quote Summary — Artship</div>
+          <div class="pdf-line"><span>Route</span><span>Paris, FR → New York, US</span></div>
+          <div class="pdf-line"><span>Service level</span><span>Artship Fine Art</span></div>
+          <div class="pdf-line"><span>Shipping method</span><span>Air Cargo</span></div>
+          <div class="pdf-line"><span>Delivery</span><span>White-glove</span></div>
+          <div class="pdf-line"><span>Crating</span><span>Included</span></div>
+          <div class="pdf-line"><span>Customs clearance</span><span>Included</span></div>
+          <div class="pdf-line"><span>Ad valorem insurance</span><span>Included</span></div>
+          <div class="pdf-line"><span>Estimated transit time</span><span>5 – 8 business days</span></div>
+          <div class="pdf-total"><span>Estimated total (excl. taxes)</span><strong>€ 1,840</strong></div>
+        </div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem">
+          <button class="btn-outline" onclick="dlPDF()">↓ Download PDF</button>
+          <button class="btn-teal" onclick="submitQ()">Request your quote →</button>
+        </div>
+        <p style="font-size:.74rem;color:var(--text-muted);line-height:1.7">Our Operations team will contact you within 24 hours with final pricing and availability confirmation.</p>
+        <div class="fnav" style="border-top:none;margin-top:1rem;padding-top:0"><button class="fnav-back" onclick="goP(3)">← Back</button><button class="fnav-back" onclick="closeModal()">Close</button></div>
+      </div>
+    </div><!-- /manual -->
+
+    <!-- AI VIEW -->
+    <div id="aiView">
+      <!-- Auth -->
+      <div id="authGate" class="modal-body">
+        <div class="auth-box">
+          <h4>Sign in to continue</h4>
+          <p>Sign in or create an account to use the AI assistant and access your personal quote area.</p>
+          <div class="auth-tabs">
+            <button class="at active" onclick="switchTab(this,'login')">Sign in</button>
+            <button class="at" onclick="switchTab(this,'register')">Create account</button>
+          </div>
+          <div id="loginF" class="auth-form">
+            <input type="email" placeholder="Email address"/>
+            <input type="password" placeholder="Password"/>
+            <button class="btn-teal" style="width:100%;padding:.8rem" onclick="doLogin()">Sign in →</button>
+          </div>
+          <div id="regF" class="auth-form" style="display:none">
+            <input type="text" placeholder="Full name"/>
+            <input type="email" placeholder="Email address"/>
+            <input type="password" placeholder="Password"/>
+            <button class="btn-teal" style="width:100%;padding:.8rem" onclick="doLogin()">Create account →</button>
+          </div>
+          <p style="margin-top:1.2rem;font-size:.74rem;color:var(--text-muted)">Prefer a form? <button class="switch-link" onclick="showManual()">Use manual form →</button></p>
+        </div>
+      </div>
+
+      <!-- Chat -->
+      <div id="chatUI" style="display:none">
+        <div class="chat-header">
+          <h3>AI Quote Assistant</h3>
+          <p>Powered by Claude — your quote will be generated as a PDF</p>
+        </div>
+        <div class="ai-status"><div class="ai-dot"></div><span id="aiStatusText">AI Assistant ready</span></div>
+        <div class="chat-win" id="chatWin"></div>
+        <div class="chat-input-row">
+          <input class="chat-in" id="chatIn" type="text" placeholder="Type your answer…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+          <button class="chat-send" onclick="sendMsg()">Send</button>
+        </div>
+      </div>
+    </div><!-- /ai -->
+
+  </div><!-- /modal-box -->
+</div><!-- /modal -->
+
+<script>
+/* ── MENU ── */
+function toggleMenu(){
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('menuOverlay').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('menuOverlay').classList.remove('open');
+}
+
+/* ── NAV SCROLL ── */
+const nav=document.getElementById('mainNav');
+const logo=document.getElementById('navLogo');
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY>60;
+  nav.classList.toggle('scrolled',s);
+  logo.classList.toggle('hidden',!s);
+});
+
+/* ── SCROLL REVEAL ── */
+const io=new IntersectionObserver(e=>e.forEach(x=>{
+  if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}
+}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ── COUNTERS ── */
+function animCount(id,target){
+  const el=document.getElementById(id);if(!el)return;
+  let v=0;const step=Math.ceil(target/50);
+  const t=setInterval(()=>{v=Math.min(v+step,target);el.textContent=v.toLocaleString();if(v>=target)clearInterval(t)},30);
+}
+const cio=new IntersectionObserver(e=>e.forEach(x=>{
+  if(x.isIntersecting){animCount('cnt1',5233);animCount('cnt2',25);animCount('cnt3',2555);cio.unobserve(x.target)}
+}),{threshold:.4});
+const se=document.querySelector('.stats-row');if(se)cio.observe(se);
+
+/* ── FAQ ── */
+function toggleFaq(q){
+  const item=q.parentElement;
+  const was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+
+/* ── TESTIMONIALS ── */
+let ti=0;
+function goTesti(n){
+  ti=n;
+  document.getElementById('testiTrack').style.transform=`translateX(-${ti*100}%)`;
+  document.querySelectorAll('.tdot').forEach((d,i)=>d.classList.toggle('active',i===ti));
+}
+function nextTesti(){goTesti((ti+1)%3)}
+function prevTesti(){goTesti((ti+2)%3)}
+setInterval(nextTesti,5000);
+
+/* ── MODAL ── */
+function openModal(){
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  showModeView();
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click',e=>{
+  if(e.target===document.getElementById('modal'))closeModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function showModeView(){
+  document.getElementById('modalTitle').textContent='Request a Quote';
+  document.getElementById('modeView').style.display='block';
+  document.getElementById('manualView').style.display='none';
+  document.getElementById('aiView').style.display='none';
+}
+function showManual(){
+  document.getElementById('modalTitle').textContent='Request a Quote';
+  document.getElementById('modeView').style.display='none';
+  document.getElementById('manualView').style.display='block';
+  document.getElementById('aiView').style.display='none';
+  goP(1);renderItems();
+}
+function showAI(){
+  document.getElementById('modalTitle').textContent='AI Quote Assistant';
+  document.getElementById('modeView').style.display='none';
+  document.getElementById('manualView').style.display='none';
+  document.getElementById('aiView').style.display='block';
+}
+
+/* ── FORM ── */
+function goP(n){
+  document.querySelectorAll('.fp').forEach(p=>p.classList.remove('active'));
+  document.getElementById('fp'+n).classList.add('active');
+  document.querySelectorAll('.ps').forEach(s=>{
+    const sn=+s.dataset.s;
+    s.classList.toggle('active',sn===n);
+    s.classList.toggle('done',sn<n);
+  });
+  document.getElementById('modal').scrollTop=0;
+}
+let colCount=1;
+function addCol(){
+  colCount++;
+  const d=document.createElement('div');d.className='loc-block';d.style.marginTop='.8rem';
+  d.innerHTML=`<div class="loc-title">Location ${colCount}</div>
+  <div class="fr"><div class="mfg"><label>Street address</label><input type="text" placeholder="Address"/></div><div class="mfg"><label>City</label><input type="text" placeholder="City"/></div></div>
+  <div class="fr"><div class="mfg"><label>Postcode</label><input type="text" placeholder="Postcode"/></div><div class="mfg"><label>Country</label><input type="text" placeholder="Country"/></div></div>`;
+  document.getElementById('colPts').appendChild(d);
+}
+let itemCount=0;
+function renderItems(){document.getElementById('itemWrap').innerHTML='';itemCount=0;addItem();}
+function addItem(){
+  itemCount++;
+  const d=document.createElement('div');d.className='loc-block';d.style.marginBottom='1rem';
+  d.innerHTML=`<div class="loc-title">Item ${itemCount} — Location 1</div>
+  <div class="fsec-title" style="margin-top:0">Item information</div>
+  <div class="fr">
+    <div class="mfg"><label>Item type</label><select><option value="">Select item type</option><option>Painting</option><option>Sculpture</option><option>Drawing / Work on paper</option><option>Photography</option><option>Print</option><option>Furniture</option><option>Antique</option><option>Piano / Instrument</option><option>Wine collection</option><option>Vehicle</option><option>Other</option></select></div>
+    <div class="mfg"><label>Quantity</label><input type="number" min="1" value="1"/></div>
+  </div>
+  <div class="fr full"><div class="mfg"><label>Item description</label><input type="text" placeholder="e.g. Oil on canvas, 120×80cm, Basquiat, 1982"/></div></div>
+  <div class="fr"><div class="mfg"><label>Commercial value (€)</label><input type="text" placeholder="e.g. 50000"/></div><div class="mfg"><label>Unit price (€)</label><input type="text" placeholder="e.g. 50000"/></div></div>
+  <div class="fsec-title">Current packing condition</div>
+  <div class="cc sel" onclick="selCC(this,'pk${itemCount}')"><div class="cc-radio"></div><div class="cc-body"><strong>Currently not packed</strong><p>Not packed or soft-packed — may require a bespoke crate.</p></div></div>
+  <div class="cc" onclick="selCC(this,'pk${itemCount}')"><div class="cc-radio"></div><div class="cc-body"><strong>Already wood-crated</strong><p>Protected by an export-ready crate following our crating guidelines.</p></div></div>
+  <div class="fsec-title">Specific materials</div>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" onchange="this.closest('.chip').classList.toggle('sel',this.checked)"> Glass / crystal / mirror</label>
+    <label class="chip"><input type="checkbox" onchange="this.closest('.chip').classList.toggle('sel',this.checked)"> Marble / stone</label>
+    <label class="chip"><input type="checkbox" onchange="this.closest('.chip').classList.toggle('sel',this.checked)"> Ceramic / terracotta</label>
+    <label class="chip"><input type="checkbox" onchange="this.closest('.chip').classList.toggle('sel',this.checked)"> Concrete / plaster</label>
+    <label class="chip"><input type="checkbox" onchange="this.closest('.chip').classList.toggle('sel',this.checked)"> Resin / polymers</label>
+    <label class="chip"><input type="checkbox" onchange="this.closest('.chip').classList.toggle('sel',this.checked)"> None of the above</label>
+  </div>
+  <div class="fsec-title">Dimensions</div>
+  <div class="fr thirds"><div class="mfg"><label>Length (cm)</label><input type="number" placeholder="120"/></div><div class="mfg"><label>Depth (cm)</label><input type="number" placeholder="5"/></div><div class="mfg"><label>Height (cm)</label><input type="number" placeholder="80"/></div></div>
+  <div class="fr full" style="max-width:200px"><div class="mfg"><label>Weight (kg)</label><input type="number" placeholder="12"/></div></div>`;
+  document.getElementById('itemWrap').appendChild(d);
+}
+function selCC(card,grp){
+  document.querySelectorAll(`[onclick*="'${grp}'"]`).forEach(c=>c.classList.remove('sel'));
+  card.classList.add('sel');
+}
+function pickSL(card){document.querySelectorAll('.slc').forEach(c=>c.classList.remove('sel'));card.classList.add('sel')}
+function selIns(opt){document.querySelectorAll('.ins-opt').forEach(o=>o.classList.remove('sel'));opt.classList.add('sel')}
+function dlPDF(){alert('In a live deployment, your fully generated quote PDF would download here. ✓')}
+function submitQ(){alert('Quote submitted! Our Operations team will contact you within 24 hours.');closeModal()}
+
+/* ── AUTH ── */
+function switchTab(btn,mode){
+  document.querySelectorAll('.at').forEach(t=>t.classList.remove('active'));btn.classList.add('active');
+  document.getElementById('loginF').style.display=mode==='login'?'flex':'none';
+  document.getElementById('regF').style.display=mode==='register'?'flex':'none';
+}
+function doLogin(){
+  document.getElementById('authGate').style.display='none';
+  document.getElementById('chatUI').style.display='block';
+  startChat();
+}
+
+/* ══════════════════════════════════════
+   REAL CLAUDE AI INTEGRATION
+══════════════════════════════════════ */
+const quoteData={};
+let aiStep=0;
+let isWaiting=false;
+
+const systemPrompt=`You are a professional logistics assistant for Artship, a luxury fine art shipping company. Your job is to collect shipment information from clients to generate a quote.
+
+You must collect the following information step by step, one or two questions at a time:
+1. Collection location (city/address)
+2. Delivery location (city/address)
+3. Item description (type, dimensions in cm, weight in kg, estimated value)
+4. Packing condition (already crated or needs crating)
+5. Any fragile materials (glass, stone, ceramic, resin, plaster)
+6. Service level preference (Essential = cost-effective, Fine Art = enhanced care)
+7. Shipping method (Air Cargo recommended for art, Air Courier Economy, or Courier Priority)
+8. Delivery type (Curbside or White-glove)
+9. Insurance preference (include or opt-out)
+10. Any delivery deadline or special notes
+
+Be warm, professional and concise. After collecting all information, output a JSON summary wrapped in <QUOTE_SUMMARY> tags like this:
+<QUOTE_SUMMARY>
+{
+  "from": "...",
+  "to": "...",
+  "item": "...",
+  "value": "...",
+  "service": "...",
+  "method": "...",
+  "delivery": "...",
+  "insurance": true/false,
+  "deadline": "...",
+  "notes": "...",
+  "estimatedPrice": "€ X,XXX"
+}
+</QUOTE_SUMMARY>
+
+Calculate a realistic estimated price based on: Fine Art air cargo from Europe to USA = €800–3000 depending on size/value. Adjust for other routes and service levels. Always end with "Your quote is ready!" after the JSON.`;
+
+const conversationHistory=[];
+
+async function callClaude(userMessage){
+  conversationHistory.push({role:'user',content:userMessage});
+  setAIStatus('Thinking…',true);
+  try{
+    const resp=await fetch('/api/claude',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        system:systemPrompt,
+        messages:conversationHistory
+      })
+    });
+    const data=await resp.json();
+    const text=data.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'I apologize, I had trouble understanding. Could you please try again?';
+    conversationHistory.push({role:'assistant',content:text});
+    setAIStatus('AI Assistant ready',false);
+    return text;
+  }catch(e){
+    setAIStatus('AI Assistant ready',false);
+    return 'I apologize, there was a connection issue. Please try again.';
+  }
+}
+
+function setAIStatus(text,thinking){
+  document.getElementById('aiStatusText').textContent=text;
+  const dot=document.querySelector('.ai-dot');
+  if(dot)dot.style.background=thinking?'#f0a050':'var(--teal)';
+}
+
+function startChat(){
+  conversationHistory.length=0;
+  aiStep=0;
+  document.getElementById('chatWin').innerHTML='';
+  const greeting="Welcome to Artship! I'm your personal quote assistant, powered by AI. I'll guide you through a few quick questions and then generate your personalised quote as a PDF.\n\nLet's begin — where should we collect your item? Please share the city and country.";
+  pushAI(greeting,false);
+  conversationHistory.push({role:'assistant',content:greeting});
+}
+
+function pushAI(text,typing=true){
+  const w=document.getElementById('chatWin');
+  if(typing){
+    const t=document.createElement('div');
+    t.className='msg ai';t.id='typingMsg';
+    t.innerHTML='<div class="mav">A</div><div class="typing"><span></span><span></span><span></span></div>';
+    w.appendChild(t);w.scrollTop=w.scrollHeight;
+  }
+  return new Promise(res=>{
+    setTimeout(()=>{
+      const old=document.getElementById('typingMsg');if(old)old.remove();
+      // Check for quote summary
+      const summaryMatch=text.match(/<QUOTE_SUMMARY>([\s\S]*?)<\/QUOTE_SUMMARY>/);
+      let displayText=text.replace(/<QUOTE_SUMMARY>[\s\S]*?<\/QUOTE_SUMMARY>/g,'').trim();
+      const m=document.createElement('div');
+      m.className='msg ai';
+      m.innerHTML=`<div class="mav">A</div><div class="mbubble">${displayText.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}</div>`;
+      w.appendChild(m);
+      if(summaryMatch){
+        try{
+          const q=JSON.parse(summaryMatch[1].trim());
+          setTimeout(()=>showQuoteSummary(q,w),600);
+        }catch(e){}
+      }
+      w.scrollTop=w.scrollHeight;res();
+    },typing?1000:0);
+  });
+}
+
+function showQuoteSummary(q,w){
+  const card=document.createElement('div');
+  card.style.cssText='background:white;border:1px solid var(--border);padding:1.2rem;margin:.5rem 0;max-width:90%';
+  card.innerHTML=`
+    <div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.9rem;font-weight:600">Quote Summary</div>
+    <div style="font-size:.8rem;display:grid;gap:.35rem;margin-bottom:1rem">
+      ${q.from?`<div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">From</span><span style="color:var(--text);font-weight:500">${q.from}</span></div>`:''}
+      ${q.to?`<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:.35rem"><span style="color:var(--text-muted)">To</span><span style="color:var(--text);font-weight:500">${q.to}</span></div>`:''}
+      ${q.item?`<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:.35rem"><span style="color:var(--text-muted)">Item</span><span style="color:var(--text);font-weight:500;text-align:right;max-width:60%">${q.item}</span></div>`:''}
+      ${q.service?`<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:.35rem"><span style="color:var(--text-muted)">Service</span><span style="color:var(--text);font-weight:500">${q.service}</span></div>`:''}
+      ${q.method?`<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:.35rem"><span style="color:var(--text-muted)">Shipping</span><span style="color:var(--text);font-weight:500">${q.method}</span></div>`:''}
+      ${q.delivery?`<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:.35rem"><span style="color:var(--text-muted)">Delivery</span><span style="color:var(--text);font-weight:500">${q.delivery}</span></div>`:''}
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:.8rem 0 .2rem;border-top:2px solid var(--border)">
+      <span style="font-size:.78rem;color:var(--text-muted)">Estimated total</span>
+      <span style="font-family:Cormorant Garamond,serif;font-size:1.6rem;color:var(--teal);font-weight:300">${q.estimatedPrice||'On request'}</span>
+    </div>
+    <div style="display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap">
+      <button onclick="dlPDF()" style="padding:.6rem 1.2rem;background:var(--teal);border:none;color:white;font-family:Raleway,sans-serif;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-weight:600">↓ Download PDF</button>
+      <button onclick="submitQ()" style="padding:.6rem 1.2rem;background:white;border:1.5px solid var(--teal);color:var(--teal);font-family:Raleway,sans-serif;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-weight:600">Submit for review →</button>
+    </div>`;
+  w.appendChild(card);w.scrollTop=w.scrollHeight;
+}
+
+function pushUser(text){
+  const w=document.getElementById('chatWin');
+  const m=document.createElement('div');
+  m.className='msg user';
+  m.innerHTML=`<div class="mav">U</div><div class="mbubble">${text}</div>`;
+  w.appendChild(m);w.scrollTop=w.scrollHeight;
+}
+
+async function sendMsg(){
+  if(isWaiting)return;
+  const inp=document.getElementById('chatIn');
+  const v=inp.value.trim();if(!v)return;
+  pushUser(v);inp.value='';
+  isWaiting=true;
+  const aiReply=await callClaude(v);
+  await pushAI(aiReply,true);
+  isWaiting=false;
+}
+</script>
+</body>
+</html>
